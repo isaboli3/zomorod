@@ -159,24 +159,7 @@ elif '</head>' in html.lower(): html=re.sub(r'</head>',block+'\n</head>',html,co
 else: html=block+'\n'+html
 # Keep the upstream attribution footer intact, but never expose its demo brand
 # as the subscription header while Zomorod runtime settings are bootstrapping.
-brand_marker='className:"treasury-brand"'
-cursor=0
-while True:
-    brand_at=html.find(brand_marker,cursor)
-    if brand_at < 0:
-        break
-    segment_end=min(len(html),brand_at+700)
-    segment=html[brand_at:segment_end]
-    segment=re.sub(r'("aria-label":")ganj(")',r'\1زمرد\2',segment,count=1,flags=re.I)
-    segment=re.sub(r'(children:")ganj(")',r'\1زمرد\2',segment,count=1,flags=re.I)
-    html=html[:brand_at]+segment+html[segment_end:]
-    cursor=brand_at+len(segment)
-footer_at=html.find('Powered by')
-if footer_at >= 0:
-    footer_end=min(len(html),footer_at+420)
-    footer_segment=html[footer_at:footer_end]
-    footer_segment=re.sub(r'(children:")ganj(")',r'\1Zomorod\2',footer_segment,count=1)
-    html=html[:footer_at]+footer_segment+html[footer_end:]
+# Zomorod brand: footer and header already ship with Zomorod branding.
 path.write_text(html,encoding="utf-8")
 PY
 }
