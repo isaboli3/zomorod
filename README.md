@@ -1,30 +1,57 @@
 <div dir="rtl" align="right">
 
-# 💎 زمرد — قالب اشتراک فارسی برای PasarGuard
+# 💎 زمرد — قالب اشتراک فارسی برای PasarGuard 5.6
 
-قالب صفحهٔ اشتراک فارسی برای پنل **PasarGuard 5.6+**، بر پایهٔ **Zomorod Pro 4.10.3** (کامیت `1e09f7c`) با فوتر اختصاصی.
+قالب فارسی زمرد یک صفحهٔ اشتراک زیبا و حرفه‌ای برای پنل **PasarGuard 5.6+** است. با این قالب می‌توانید اشتراک‌های کاربران خود را در یک رابط کاربری فارسی با ظاهری مدرن نمایش دهید.
 
-## نصب تک‌خطی
+## ویژگی‌ها
+
+- **رابط کاربری فارسی** با طراحی مدرن سبز و طلایی
+- **نمای دو ستونه** برای دسکتاپ و چیدمان اختصاصی موبایل
+- **کارت خلاصهٔ سرویس** و راهنمای اتصال سه‌مرحله‌ای
+- **جستجوی کانفیگ** با نام، سرور و فیلتر پروتکل
+- **QR Code** برای تمام پروتکل‌ها شامل پشتیبانی از UTF-8 فارسی
+- **حالت روشن/تاریک** با انتخاب رنگ اختصاصی
+- **پشتیبانی از PWA** (نصب اپلیکیشن روی گوشی)
+- **نصب کاملاً خودکار** فقط با یک دستور
+
+## سازگاری
+
+- PasarGuard 5.6.0 و بالاتر
+- تمام سیستم‌عامل‌های لینوکسی (Ubuntu, Debian, CentOS)
+
+## نصب
+
+### دستور نصب تک‌خطی
 
 ```bash
 curl -fL --show-error -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
-  "https://raw.githubusercontent.com/isaboli3/zomorod-fa/main/install.sh?install=$(date +%s)" \
+  "https://raw.githubusercontent.com/isaboli3/zomorod/main/install.sh?install=$(date +%s)" \
   -o /tmp/zomorod-install.sh && sudo bash /tmp/zomorod-install.sh
 ```
 
-این دستور:
-- قالب اشتراک زمرد را روی `/var/lib/pasarguard/templates/subscription/index.html` می‌گذارد
-- فایل‌های پلاگین و بک‌اند را در `/opt/zomorod` نصب می‌کند
-- دستور `zomorod` را در `/usr/local/bin/zomorod` می‌سازد
-- پنل PasarGuard را فقط با CLI رسمی خودش (`pasarguard restart`) ری‌استارت می‌کند
+### نصب بدون ری‌استارت خودکار پنل (بعداً خودتان ری‌استارت کنید)
 
-## بررسی وضعیت
+```bash
+sudo bash /tmp/zomorod-install.sh --no-restart
+```
 
+## مدیریت پس از نصب
+
+بررسی نسخه و وضعیت:
 ```bash
 zomorod version
 zomorod status
-sudo zomorod update   # بروزرسانی به آخرین نسخهٔ همین ریپو
-sudo zomorod restart  # ری‌استارت پنل
+```
+
+بروزرسانی به آخرین نسخه:
+```bash
+sudo zomorod update
+```
+
+ری‌استارت پنل:
+```bash
+sudo pasarguard restart
 ```
 
 ## حذف
@@ -33,9 +60,21 @@ sudo zomorod restart  # ری‌استارت پنل
 sudo bash uninstall.sh
 ```
 
-## پشتیبانی
+## ساختار فایل‌ها
 
-- سازگاری هدف: PasarGuard 5.6.0
-- منشأ: [PEDIHS/zomorod-template](https://github.com/PEDIHS/zomorod-template) (کامیت 4.10.3)
+| فایل/پوشه | توضیح |
+|---|---|
+| `install.sh` | اسکریپت نصب یک‌خطی |
+| `uninstall.sh` | اسکریپت حذف کامل |
+| `cli/zomorod` | ابزار خط فرمان مدیریت |
+| `index.html` | قالب صفحهٔ اشتراک (فشرده و آماده) |
+| `prebuilt/` | فایل‌های پیش‌ساختهٔ قالب |
+| `plugin/` | پلاگین‌های پنل |
+| `backend/` | افزونه‌های بک‌اند |
+| `systemd/` | سرویس‌های پایداری پس از ری‌استارت |
+
+## مجوز
+
+MIT License
 
 </div>

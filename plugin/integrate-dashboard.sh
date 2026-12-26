@@ -208,15 +208,15 @@ while True:
         break
     segment_end=min(len(html),brand_at+700)
     segment=html[brand_at:segment_end]
-    segment=re.sub(r'("aria-label":")ganj(")',r'\1زمرد\2',segment,count=1,flags=re.I)
-    segment=re.sub(r'(children:")ganj(")',r'\1زمرد\2',segment,count=1,flags=re.I)
+    segment=re.sub(r'("aria-label":")zomorod(")',r'\1زمرد\2',segment,count=1,flags=re.I)
+    segment=re.sub(r'(children:")zomorod(")',r'\1زمرد\2',segment,count=1,flags=re.I)
     html=html[:brand_at]+segment+html[segment_end:]
     cursor=brand_at+len(segment)
 footer_at=html.find('Powered by')
 if footer_at >= 0:
     footer_end=min(len(html),footer_at+420)
     footer_segment=html[footer_at:footer_end]
-    footer_segment=re.sub(r'(children:")ganj(")',r'\1GANJ\2',footer_segment,count=1)
+    footer_segment=re.sub(r'(children:")zomorod(")',r'\1Zomorod\2',footer_segment,count=1)
     html=html[:footer_at]+footer_segment+html[footer_end:]
 html=re.sub(r'\s*<style id="zomorod-runtime-boot-style">.*?</style>\s*','\n',html,flags=re.S)
 html=re.sub(r'\s*<script id="zomorod-runtime-boot-script">.*?</script>\s*','\n',html,flags=re.S)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-REPO="isaboli3/zomorod-fa"
+REPO="isaboli3/zomorod"
 API="https://api.github.com/repos/${REPO}/commits/main"
 ZROOT="/opt/zomorod"
 STATE_FILE="/var/lib/pasarguard/zomorod/install-state.json"

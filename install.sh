@@ -4,7 +4,7 @@ set -Eeuo pipefail
 LANG_CODE="fa"
 VERSION="latest"
 REPO_OWNER="isaboli3"
-REPO_NAME="zomorod-fa"
+REPO_NAME="zomorod"
 PASARGUARD_ROOT="/opt/pasarguard"
 ZOMOROD_ROOT="/opt/zomorod"
 PYTHON_BOOTSTRAP_DIR="/var/lib/pasarguard/zomorod/python"
@@ -175,7 +175,7 @@ footer_at=html.find('Powered by')
 if footer_at >= 0:
     footer_end=min(len(html),footer_at+420)
     footer_segment=html[footer_at:footer_end]
-    footer_segment=re.sub(r'(children:")ganj(")',r'\1GANJ\2',footer_segment,count=1)
+    footer_segment=re.sub(r'(children:")ganj(")',r'\1Zomorod\2',footer_segment,count=1)
     html=html[:footer_at]+footer_segment+html[footer_end:]
 path.write_text(html,encoding="utf-8")
 PY
